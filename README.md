@@ -19,20 +19,9 @@ Projet Pol-eat-heck (partie db).
 
 ## Schéma relationnel
 
-```mermaid
-erDiagram
-    users ||--o{ orders : passe
-    orders ||--o{ order_items : contient
-    products |o--o{ order_items : "produit commandé"
-    menus |o--o{ order_items : "menu commandé"
-    menus ||--o{ menu_products : contient
-    products ||--o{ menu_products : compose
-    menus ||--o{ menu_weekdays : "est servi"
-    closing_days {
-        TEXT date PK
-        TEXT reason
-    }
-```
+![Schéma relationnel des huit tables SQLite avec les cardinalités](schema-relationnel.drawio.svg)
+
+Les nombres se lisent du côté de la table comptée. Un utilisateur peut avoir zéro à plusieurs commandes et chaque commande appartient à un seul utilisateur. Un menu peut être servi de zéro à sept jours distincts par semaine.
 
 Une commande appartient à un utilisateur. Chaque ligne de `order_items` désigne exactement un produit ou un menu et conserve sa quantité et son prix unitaire en centimes au moment de la réservation.
 
