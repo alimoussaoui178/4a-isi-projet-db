@@ -35,3 +35,15 @@ CREATE TABLE menu_products (
     FOREIGN KEY (menu_id) REFERENCES menus(id) ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
+
+CREATE TABLE menu_weekdays (
+    menu_id INTEGER NOT NULL,
+    weekday INTEGER NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+    PRIMARY KEY (menu_id, weekday),
+    FOREIGN KEY (menu_id) REFERENCES menus(id) ON DELETE CASCADE
+);
+
+CREATE TABLE closing_days (
+    date TEXT PRIMARY KEY,
+    reason TEXT
+);
